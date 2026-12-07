@@ -6,9 +6,9 @@ extern crate user_lib;
 
 const LEN: usize = 100;
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 fn main() -> i32 {
-    let p = 3u64;
+    let p = 5u64;
     let m = 998244353u64;
     let iter: usize = 200000;
     let mut s = [0u64; LEN];
