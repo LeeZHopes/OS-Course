@@ -14,11 +14,12 @@ mod config;
 mod task;
 mod timer;
 mod mm;
+mod sync;
 extern crate bitflags;
 
 global_asm!(include_str!("entry.asm"));
 global_asm!(include_str!("link_app.S"));
-mm::init();
+
 fn clear_bss() {
     unsafe extern "C" {
         fn sbss();
@@ -34,6 +35,7 @@ pub fn rust_main() -> ! {
     clear_bss();
     println!("[kernel] Hello, world!");
     trap::init();
+    mm::init();
     trap::enable_timer_interrupt();
     timer::set_next_trigger();
     loader::load_apps();
