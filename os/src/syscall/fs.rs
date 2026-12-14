@@ -1,7 +1,5 @@
 // os/src/syscall/fs.rs
 
-const FD_STDOUT: usize = 1;
-
 use crate::mm::translated_byte_buffer;
 use crate::task::current_user_token;
 
