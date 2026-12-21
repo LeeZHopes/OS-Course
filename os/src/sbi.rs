@@ -32,7 +32,10 @@ pub fn console_putchar(c: usize) {
 }
 
 pub fn console_getchar() -> usize {
-    sbi_call(SBI_CONSOLE_GETCHAR, 0, 0, 0)
+    let c = sbi_call(SBI_CONSOLE_GETCHAR, 0, 0, 0);
+    // OpenSBI returns -1 (usize::MAX here) when the console buffer is empty.
+    // sys_read uses 0 as the "no character yet" marker.
+    if (c as isize) < 0 { 0 } else { c }
 }
 
 pub fn shutdown() -> ! {
@@ -43,4 +46,3 @@ pub fn shutdown() -> ! {
 pub fn set_timer(timer: usize) {
     sbi_call(SBI_SET_TIMER, timer, 0, 0);
 }
-
